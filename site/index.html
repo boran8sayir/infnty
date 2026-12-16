@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFNTY · Şarkıların, makinelerin ve sanatçıların hikâyesi</title>
+<meta name="description" content="INFNTY, müziğin ve sanatın arkasındaki hikâyeyi kısa videolarla anlatan bir Instagram sayfası: Under the Radar, Zaman Makinesi, sanatçı hikâyeleri.">
+<meta property="og:title" content="INFNTY">
+<meta property="og:description" content="Şarkıların, makinelerin ve sanatçıların hikâyesi. Instagram: @infnty.cltr">
+<meta property="og:image" content="img/ahmet.jpg">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../logo.jpg">
+<!-- Plan: planlar/reklam-ve-site-plan.md (16 Ara 2026). Görsel kimlik: Marka/gorsel_kimlik.md "plak kabı baskısı".
+     Kapaklar elle seçilir, kişisel veri yok. Kök sayfa, privacy/, terms/ bu sayfadan değiştirilmez. -->
+<style>
+@font-face{font-family:Unbounded;src:url(fonts/Unbounded.ttf);font-weight:200 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800;font-display:swap}
+:root{--kagit:#EFEAE0;--murekkep:#121212;--sinyal:#FF4A1C;--soluk-a:#5E5A52;--soluk-k:#A9A49A;--cizgi-a:rgba(18,18,18,.12);--cizgi-k:rgba(239,234,224,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--kagit);color:var(--murekkep);font:17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sinyal);outline-offset:3px}
+.atla{position:absolute;left:-999px;top:8px;background:var(--sinyal);color:var(--murekkep);padding:8px 16px;border-radius:8px;z-index:9}
+.atla:focus{left:24px}
+.kap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.01em;margin:0}
+.etiket{display:inline-block;background:var(--sinyal);color:var(--murekkep);padding:0 .2em;border-radius:4px}
+/* üst şerit */
+header{background:var(--murekkep);color:var(--kagit)}
+header .kap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 18px Unbounded,sans-serif;letter-spacing:.04em}
+.logo img{width:36px;height:36px;border-radius:8px}
+nav{display:flex;gap:24px;font-size:15px}
+nav a{text-decoration:none;color:var(--soluk-k);min-height:44px;display:inline-flex;align-items:center;transition:color .15s ease}
+nav a:hover{color:var(--kagit)}
+/* kahraman: koyu, kapak rafı */
+.kahraman{background:var(--murekkep);color:var(--kagit);padding:72px 0 0;overflow:hidden}
+.kahraman .kap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;min-height:calc(100svh - 144px)}
+.kahraman h1{font-size:clamp(36px,4.6vw,60px);line-height:1.08;margin-bottom:24px}
+.kahraman p{color:var(--soluk-k);max-width:34em;margin:0 0 32px}
+.kahraman .metin{padding-bottom:96px;align-self:center}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px}
+.dugme{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:700;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.dugme:active{transform:scale(.98)}
+.dugme.ana{background:var(--sinyal);color:var(--murekkep)}
+.dugme.ana:hover{background:#ff6a42}
+.dugme.ikinci{border:1px solid var(--cizgi-k);color:var(--kagit)}
+.dugme.ikinci:hover{border-color:rgba(239,234,224,.4)}
+.raf{display:flex;gap:16px;align-items:flex-end;justify-content:flex-end}
+.raf a{display:block;border-radius:10px 10px 0 0;overflow:hidden;flex:1;max-width:260px}
+.raf img{display:block;width:100%;height:auto;transition:transform .3s ease}
+.raf a:hover img{transform:scale(1.03)}
+/* bölümler */
+section.blok{padding:96px 0}
+.blok-bas{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.blok h2{font-size:clamp(28px,3vw,40px);line-height:1.15}
+.blok-bas p{color:var(--soluk-a);max-width:28em;margin:0}
+.seriler{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.seri{text-decoration:none;display:flex;flex-direction:column;gap:16px}
+.seri .gorsel{border-radius:12px;overflow:hidden;aspect-ratio:9/16;background:var(--murekkep)}
+.seri img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.seri:hover img{transform:scale(1.03)}
+.seri h3{font-size:18px;line-height:1.3}
+.seri p{margin:0;color:var(--soluk-a);font-size:15px}
+.seri .ok{font-weight:700;font-size:15px;text-decoration:underline;text-decoration-color:var(--sinyal);text-underline-offset:4px}
+/* sanatçılar: koyu bant */
+.koyu{background:var(--murekkep);color:var(--kagit)}
+.koyu .blok-bas p{color:var(--soluk-k)}
+.sanatcilar{list-style:none;margin:0;padding:0;border-top:1px solid var(--cizgi-k)}
+.sanatcilar li{border-bottom:1px solid var(--cizgi-k)}
+.sanatcilar a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;min-height:96px;text-decoration:none;transition:color .15s ease}
+.sanatcilar strong{font:700 clamp(24px,3.4vw,44px)/1.1 Unbounded,sans-serif}
+.sanatcilar span{color:var(--soluk-k);font-size:15px}
+.sanatcilar a:hover strong{color:var(--sinyal)}
+.sanatcilar.acik{border-color:var(--cizgi-a)}
+.sanatcilar.acik li{border-color:var(--cizgi-a)}
+.sanatcilar.acik span{color:var(--soluk-a)}
+.sanatcilar.acik a:hover strong{color:#C7340E}
+.davet{margin:40px 0 0;color:var(--soluk-k)}
+.davet a{color:var(--kagit);text-decoration-color:var(--sinyal);text-underline-offset:4px}
+/* rehber + iletişim */
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.kart{border:1px solid var(--cizgi-a);border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.kart h2{font-size:28px}
+.kart p{margin:0;color:var(--soluk-a)}
+.kart .dugme.cerceve{border:1px solid var(--murekkep);color:var(--murekkep)}
+.kart .dugme.cerceve:hover{background:var(--murekkep);color:var(--kagit)}
+footer{border-top:1px solid var(--cizgi-a);padding:32px 0;font-size:14px;color:var(--soluk-a)}
+footer .kap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--soluk-a);min-height:44px;display:inline-flex;align-items:center}
+footer nav{gap:16px}
+@media (max-width:900px){
+  .kahraman .kap{grid-template-columns:1fr;min-height:0}
+  .kahraman .metin{padding-bottom:0}
+  .raf{justify-content:flex-start}
+  .seriler{grid-template-columns:repeat(2,1fr)}
+  .iki{grid-template-columns:1fr}
+  .blok-bas{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){
+  .kap{padding:0 20px}
+  header nav{display:none}
+  .kahraman{padding-top:48px}
+  section.blok{padding:72px 0}
+  .dugme{width:100%;justify-content:center}
+  .kart{padding:28px}
+  .seriler{gap:16px}
+  .raf{gap:10px}
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header>
+  <div class="kap">
+    <a class="logo" href="./"><img src="../logo.jpg" alt="" width="36" height="36">INFNTY</a>
+    <nav aria-label="Bölümler">
+      <a href="#seriler">Seriler</a>
+      <a href="#kadro">Sanatçılar</a>
+      <a href="#sanatcilar">Spot ışığında</a>
+      <a href="#rehber">Rehber</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik">
+<section class="kahraman">
+  <div class="kap">
+    <div class="metin">
+      <h1>Şarkıların, makinelerin ve sanatçıların <span class="etiket">hikâyesi</span></h1>
+      <p>INFNTY bir Instagram sayfası. Elektronik müzikten Türkçe rapa, pikaptan sokak sanatına; bir eserin arkasında ne olduğunu kısa videolarla anlatıyoruz.</p>
+      <div class="dugmeler">
+        <a class="dugme ana" href="https://www.instagram.com/infnty.cltr/">Instagram'da takip et</a>
+        <a class="dugme ikinci" href="#seriler">Serilere bak</a>
+      </div>
+    </div>
+    <div class="raf" aria-label="Son gönderilerden kapaklar">
+      <a href="https://www.instagram.com/p/DgclWASiD8b/"><img src="img/grammy.jpg" alt="Grammy 2027 adayları carousel kapağı" width="540" height="675"></a>
+      <a href="https://www.instagram.com/reel/DgS1QNfB21G/"><img src="img/callonme.jpg" alt="Zaman Makinesi: Eric Prydz, Call on Me" width="540" height="960"></a>
+      <a href="https://www.instagram.com/p/DgcrV4QiBaD/"><img src="img/wrapped.jpg" alt="Spotify Türkiye 2026 listesi carousel kapağı" width="540" height="675"></a>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="seriler">
+  <div class="kap">
+    <div class="blok-bas">
+      <h2>Dört seri, her biri kendi sorusuyla</h2>
+      <p>Kimsenin henüz keşfetmediği şarkı, unutulmuş bir hit, müziği değiştiren makine, sahnedeki insan.</p>
+    </div>
+    <div class="seriler">
+      <a class="seri" href="https://www.instagram.com/reel/Dg22fu7IO_a/">
+        <div class="gorsel"><img src="img/utr.jpg" alt="Under the Radar #07: Aleina, KOZ" width="540" height="960" loading="lazy"></div>
+        <h3>Under the Radar</h3>
+        <p>Algoritmanın henüz bulamadığı şarkılar ve onları yapanlar.</p>
+        <span class="ok">#07 Aleina, KOZ</span>
+      </a>
+      <a class="seri" href="https://www.instagram.com/reel/DgNC0fSJ0l0/">
+        <div class="gorsel"><img src="img/stardust.jpg" alt="Zaman Makinesi: Stardust, Music Sounds Better With You" width="540" height="960" loading="lazy"></div>
+        <h3>Zaman Makinesi</h3>
+        <p>Eski bir şarkının nasıl yazıldığı ve neden hâlâ çalındığı.</p>
+        <span class="ok">Stardust, 1998</span>
+      </a>
+      <a class="seri" href="https://www.instagram.com/reel/Df7gFFbAnOG/">
+        <div class="gorsel"><img src="img/tr808.jpg" alt="Ekipman: TR-808 davul makinesi" width="540" height="960" loading="lazy"></div>
+        <h3>Müziği değiştiren makineler</h3>
+        <p>Pikaplar, davul makineleri ve onları icat edenler.</p>
+        <span class="ok">TR-808</span>
+      </a>
+      <a class="seri" href="https://www.instagram.com/reel/Dg75V3qRenU/">
+        <div class="gorsel"><img src="img/fatih.jpg" alt="Sanatçı hikâyesi: Fatih Kanmaz" width="540" height="960" loading="lazy"></div>
+        <h3>Sanatçı hikâyeleri</h3>
+        <p>Bağımsız sanatçıları kendi anlattıklarıyla tanıtıyoruz.</p>
+        <span class="ok">Fatih Kanmaz</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="kadro">
+  <div class="kap">
+    <div class="blok-bas">
+      <h2>INFNTY sanatçıları</h2>
+      <p>INFNTY'nin içinden çıkan, setlerini ve işlerini birlikte ürettiğimiz isimler.</p>
+    </div>
+    <!-- Boran 16 Ara: bünyedeki sanatçılar Boran ve Ateş. Ateş'in bilgisi gelince <li> eklenecek. -->
+    <ul class="sanatcilar acik">
+      <li><a href="https://www.instagram.com/boran8sayir/"><strong>Boran Şayır</strong><span>DJ · afro, melodic house, Türkçe edit'ler</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blok koyu" id="sanatcilar">
+  <div class="kap">
+    <div class="blok-bas">
+      <h2>Spot ışığında</h2>
+      <p>Bağımsız sanatçıların hikâyesini anlattığımız seri. Her video sanatçının onayıyla, ortak gönderi olarak yayınlanır.</p>
+    </div>
+    <!-- Yalnız paylaşılmış hikâyeler, elle eklenir (kişisel veri yok). Dos Doğukan 16 Ara 19:30 paylaşımından sonra eklenecek. -->
+    <ul class="sanatcilar">
+      <li><a href="https://www.instagram.com/reel/DgxmMjoA2ox/"><strong>Ahmet Ataman</strong><span>Sanatçı hikâyesi · 10 Aralık</span></a></li>
+      <li><a href="https://www.instagram.com/reel/Dg75V3qRenU/"><strong>Fatih Kanmaz</strong><span>Sanatçı hikâyesi · 14 Aralık</span></a></li>
+    </ul>
+    <p class="davet">Sen de bağımsız bir sanatçıysan <a href="https://ig.me/m/infnty.cltr">Instagram'dan yaz</a>, hikâyeni birlikte anlatalım.</p>
+  </div>
+</section>
+
+<section class="blok">
+  <div class="kap iki">
+    <div class="kart" id="rehber">
+      <h2>Ücretsiz rehber</h2>
+      <p>Bir müzik sayfasını yöneten 8 sistem: INFNTY'nin perde arkası, 8 sayfada.</p>
+      <div class="dugmeler">
+        <a class="dugme cerceve" href="../rehber-tr.pdf">Türkçe PDF</a>
+        <a class="dugme cerceve" href="../rehber-en.pdf" hreflang="en">English PDF</a>
+      </div>
+    </div>
+    <div class="kart" id="iletisim">
+      <h2>İletişim</h2>
+      <p>İşbirliği, sanatçı hikâyesi ya da etkinlik için Instagram mesajı en hızlısı; e-posta da olur.</p>
+      <div class="dugmeler">
+        <a class="dugme cerceve" href="https://ig.me/m/infnty.cltr">Mesaj gönder</a>
+        <a class="dugme cerceve" href="mailto:infntycltr@outlook.com">infntycltr@outlook.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="kap">
+    <span>INFNTY · @infnty.cltr</span>
+    <nav aria-label="Yasal">
+      <a href="../privacy/">Gizlilik</a>
+      <a href="../terms/">Şartlar</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
